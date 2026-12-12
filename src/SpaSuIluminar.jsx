@@ -631,7 +631,7 @@ blockquote{font-size:1.25rem;font-style:italic;padding-left:20px;border-left:2px
 .review-carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;max-width:1320px;margin:auto}
 .review-window{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .review-window::-webkit-scrollbar{display:none}
-.review-slide{flex:0 0 min(32%,440px);overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 18px 40px #3d3f3812}
+.review-slide{flex:0 0 min(48%,620px);overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 18px 40px #3d3f3812}
 .review-slide img{display:block;width:100%;height:auto;object-fit:contain}
 .review-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid #44594f35;border-radius:50%;background:#fff;color:var(--forest);font-size:1.8rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
 .review-arrow:hover{background:var(--forest);color:#fff}
