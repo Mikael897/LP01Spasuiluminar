@@ -6,6 +6,7 @@ import heroImage from "./imagens_site/Oque voceprecisacuidarhoje.jpg";
 import corpoImage from "./imagens_site/Ocorpofala.png";
 import menteImage from "./imagens_site/aMentePedeUmaPausa.jpeg";
 import almaImage from "./imagens_site/Aalmabuscacaminhos.png";
+import headSpaImage from "./imagens_site/headsap.jpg";
 
 /* ============================================================
    SpaSu Iluminar — Landing page (v2, estilo da referência)
@@ -44,10 +45,8 @@ const SERVICES = {
   ],
   "Experiências de pausa": [
     ["Escalda-pés", "Alívio para pernas e pés", "Um momento de cuidado para aliviar o cansaço das pernas e dos pés.", "R$ 90,00", "40 minutos"],
-    ["Head Spa Simples", "Cabeça, pescoço e ombros", "Terapia capilar e massagem na cabeça, pescoço e ombros.", "R$ 187,00", "Aprox. 1 hora"],
-    ["Head Spa Completo", "Experiência completa", "Terapia capilar, massagem, revitalização facial e escalda-pés.", "R$ 197,00", "Aprox. 1h30"],
-    ["Terapia Capilar", "Couro cabeludo", "Cuidado do couro cabeludo com massagem craniana.", "R$ 117,00", ""],
-    ["Revitalização Facial", "Cuidado para o rosto", "Uma experiência de cuidado e renovação para o rosto.", "R$ 107,00", "50 min a 1 hora"],
+    ["Terapia Capilar", "Couro cabeludo", "Cuidado do couro cabeludo com massagem craniana.", "R$ 117,00", "50 min"],
+    ["Revitalização Facial", "Cuidado para o rosto", "Uma experiência de cuidado e renovação para o rosto.", "R$ 107,00", "40 min"],
   ],
 };
 const TAB_TONE = { Massagens: C.salvia, Tarô: C.lavanda, "Experiências de pausa": C.agua };
@@ -56,6 +55,15 @@ const PRODUCTS = [
   { name: "Escalda-pés Alma Leve", items: [["", "R$ 18,00"]], tone: C.agua, image: escaldaPesImage },
   { name: "Sais de Banho", items: [["Adoçar", "R$ 19,00"], ["Renovo", "R$ 19,00"], ["Purificar", "R$ 19,00"]], tone: C.salvia, image: saisBanhoImage },
   { name: "Roll-ons Aromáticos", items: [["Serenar", "R$ 47,00"], ["Manifestar", "R$ 67,00"], ["Adoçar", "R$ 77,00"]], tone: C.lavanda, image: rolosAromaticosImage },
+];
+
+const GOOGLE_MAPS_URL = "https://www.google.com/maps/place/SpaSu+Iluminar/@-29.8625556,-51.1464876,17z";
+const REVIEWS = [
+  "https://su.spasuiluminar.com.br/assets/avaliacao01-C91SG4J2.png",
+  "https://su.spasuiluminar.com.br/assets/avaliacao02-D4-pgwrr.png",
+  "https://su.spasuiluminar.com.br/assets/avaliacao03-BC8Jvp7C.png",
+  "https://su.spasuiluminar.com.br/assets/avaliacao04-D-NKgQa7.png",
+  "https://su.spasuiluminar.com.br/assets/avaliacao05-8GAgfnpZ.png",
 ];
 
 /* ---------- utilitários ---------- */
@@ -87,8 +95,8 @@ function Photo({ src, label, shape = "frame", className = "" }) {
     </div>
   );
 }
-const Btn = ({ href, children, ghost }) => (
-  <a className={`btn ${ghost ? "ghost" : ""}`} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"><span>{children}</span></a>
+const Btn = ({ href, children, ghost, ...p }) => (
+  <a className={`btn ${ghost ? "ghost" : ""}`} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" {...p}><span>{children}</span></a>
 );
 const spot = (e) => {
   const r = e.currentTarget.getBoundingClientRect();
@@ -108,7 +116,7 @@ function Nav() {
     <nav className={`nav ${s ? "stuck" : ""}`}>
       <a href="#inicio" className="logo"><span className="sun">✺</span> SpaSu <em>Iluminar</em></a>
       <div className="links">
-        <a href="#momento">Meu momento</a><a href="#corpo">Corpo, mente e alma</a><a href="#ritual">Ritual</a><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a>
+        <a href="#momento">Meu momento</a><a href="#corpo">Corpo, mente e alma</a><a href="#ritual">Ritual</a><a href="#head-spa">Head Spa</a><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a>
       </div>
       <a className="pill" href={wa()} target="_blank" rel="noreferrer">Agendar pelo WhatsApp</a>
     </nav>
@@ -124,6 +132,7 @@ function Hero() {
         <p className="lead">Às vezes o corpo pede descanso. Às vezes, a mente pede silêncio. E, em alguns momentos, a alma só precisa de um pouco mais de clareza.</p>
         <div className="row">
           <Btn href="#momento">Descobrir meu momento</Btn>
+          <Btn href={wa()} ghost>Agendar pelo WhatsApp</Btn>
           <span className="note"><i>✺</i> Um espaço para iluminar corpo e alma.</span>
         </div>
       </div>
@@ -239,6 +248,71 @@ function Ritual() {
   );
 }
 
+function HeadSpa() {
+  const options = [
+    {
+      name: "Head Spa Simples",
+      description: "Terapia capilar e massagem na cabeça, pescoço e ombros. Ideal para quem sente a mente acelerada ou deseja conhecer o Head Spa.",
+      details: [
+        "Terapia capilar",
+        "Massagem na cabeça, pescoço e ombros",
+        "Cuidado facial, pensado para proporcionar uma sensação de renovação, frescor e bem-estar",
+      ],
+      duration: "Cerca de 1 hora",
+      price: "R$ 187,00",
+    },
+    {
+      name: "Head Spa Completo",
+      description: "Uma experiência da cabeça aos pés, combinando cuidados para renovar as energias e desacelerar.",
+      details: [
+        "Revitalização facial",
+        "Terapia capilar",
+        "Massagem na cabeça, pescoço e ombros",
+        "Escalda-pés",
+      ],
+      duration: "Da cabeça aos pés · cerca de 1h30",
+      price: "R$ 197,00",
+      premium: true,
+    },
+  ];
+
+  return (
+    <section className="headspa wave-top" id="head-spa">
+      <div className="headspa-media">
+        <img src={headSpaImage} alt="Ambiente de cuidado do SpaSu Iluminar" loading="lazy" />
+      </div>
+      <div className="headspa-content">
+        <Reveal>
+          <p className="eyebrow">Experiência especial</p>
+          <h2>Head Spa</h2>
+          <p className="headspa-intro">Uma experiência completa de autocuidado, para desacelerar os pensamentos e dedicar atenção a si.</p>
+        </Reveal>
+        <div className="headspa-options">
+          {options.map((option) => (
+            <Reveal key={option.name} className={`headspa-card ${option.premium ? "premium" : ""}`}>
+              {option.premium && <span className="premium-tag">Premium</span>}
+              <h3>{option.name}</h3>
+              <p>{option.description}</p>
+              <ul className="headspa-details">
+                {option.details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
+              <p className="headspa-duration">{option.duration}</p>
+              <p className="headspa-price">{option.price}</p>
+              <Btn
+                href={wa(`Olá! Quero agendar o ${option.name}.`)}
+                data-servico={option.name}
+                ghost={!option.premium}
+              >
+                Agendar experiência
+              </Btn>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Services() {
   const tabs = Object.keys(SERVICES);
   const [tab, setTab] = useState(tabs[0]);
@@ -317,14 +391,63 @@ function Products() {
   );
 }
 
+function Reviews() {
+  const slider = useRef(null);
+  const scrollReviews = (direction) => {
+    if (!slider.current) return;
+    slider.current.scrollBy({ left: direction * slider.current.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  return (
+    <section className="reviews wave-top" id="avaliacoes">
+      <Reveal className="head center-t">
+        <p className="eyebrow">Quem já viveu essa experiência</p>
+        <h2 className="grad">Cuidado que ilumina</h2>
+        <p className="review-rating" aria-label="Nota 5 de 5, com 12 avaliações no Google">
+          <span aria-hidden="true">★★★★★</span>
+          <strong>5,0</strong> · 12 avaliações no Google · 09/12
+        </p>
+        <a className="soft" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer">Ver todas no Google</a>
+      </Reveal>
+      <div className="review-carousel">
+        <button className="review-arrow" type="button" aria-label="Depoimentos anteriores" onClick={() => scrollReviews(-1)}>‹</button>
+        <div className="review-window" ref={slider} aria-label="Carrossel de avaliações do Google">
+          {REVIEWS.map((src, index) => (
+            <figure className="review-slide" key={src}>
+              <img src={src} alt={`Avaliação de cliente no Google, 5 estrelas, ${index + 1}`} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+        <button className="review-arrow" type="button" aria-label="Próximos depoimentos" onClick={() => scrollReviews(1)}>›</button>
+      </div>
+    </section>
+  );
+}
+
 function Final() {
   return (
     <section className="final wave-top">
       <div className="orb o1" /><div className="orb o2" />
       <Reveal><h2 className="grad">Um momento para você pode começar agora.</h2></Reveal>
       <Reveal delay={140}><p className="lead mid">Seja para cuidar do corpo, desacelerar a mente ou encontrar mais clareza para os seus caminhos, existe um espaço esperando por você.</p></Reveal>
-      <Reveal delay={280}><Btn href={wa()}>Conversar pelo WhatsApp</Btn></Reveal>
-      <footer>SpaSu Iluminar · Um espaço para iluminar corpo e alma.</footer>
+      <Reveal delay={280}><Btn href={wa()}>Agendar pelo WhatsApp</Btn></Reveal>
+      <footer className="business-footer">
+        <div>
+          <strong>Visite o SpaSu Iluminar</strong>
+          <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer">R. Secundino Aires, 68, Santo Inácio, Esteio/RS, CEP 93290-140</a>
+          <span>Atendimento com hora marcada</span>
+        </div>
+        <div>
+          <strong>Horários</strong>
+          <span>Segunda a sexta: 8h às 20h</span>
+          <span>Sábado: 8h às 18h</span>
+          <span>Domingo: fechado</span>
+        </div>
+        <div>
+          <a href="https://www.instagram.com/spasuiluminar/" target="_blank" rel="noreferrer">@spasuiluminar no Instagram</a>
+          <span>SpaSu Iluminar · Um espaço para iluminar corpo e alma.</span>
+        </div>
+      </footer>
     </section>
   );
 }
@@ -338,9 +461,11 @@ export default function App() {
       <Needs />
       <Trio />
       <Ritual />
+      <HeadSpa />
       <Services />
       <Identify />
       <Products />
+      <Reviews />
       <Final />
       <a className="fab" href={wa()} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp">WhatsApp</a>
     </main>
@@ -447,6 +572,29 @@ blockquote{font-size:1.25rem;font-style:italic;padding-left:20px;border-left:2px
 .toggle button{font:inherit;font-size:.88rem;border:0;background:none;padding:.7em 1.3em;border-radius:99px;cursor:pointer;color:var(--ink);transition:all .5s var(--ease)}.toggle .on{background:var(--forest);color:#fff}
 .price{display:flex;flex-direction:column}.price small{color:var(--muted)}.price b{font-size:3.1rem;animation:pop .8s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}}
 
+/* Head Spa */
+.headspa{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;gap:0;margin:0 clamp(20px,5vw,70px);padding:0;border-radius:36px;background:var(--forest);color:var(--luz);overflow:hidden}
+.headspa-media{position:relative;min-height:570px}
+.headspa-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.headspa-content{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+.headspa .eyebrow{color:var(--ouro)}
+.headspa h2{color:var(--luz);font-size:clamp(2.6rem,4vw,4rem)}
+.headspa-intro{max-width:48ch;color:#ffffffc9;margin-top:8px}
+.headspa-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.headspa-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid #ffffff3d;border-radius:26px;background:#ffffff08}
+.headspa-card h3{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.15;color:var(--luz)}
+.headspa-card p{color:#ffffffc9;font-size:.9rem;line-height:1.5}
+.headspa-details{display:grid;gap:7px;margin:0;padding:0;list-style:none;color:#ffffffc9;font-size:.84rem;line-height:1.45}
+.headspa-details li::before{content:"·";margin-right:8px}
+.headspa-card.premium .headspa-details{color:var(--ink)}
+.headspa-card .headspa-duration{margin-top:auto;padding-top:10px;color:var(--ouro);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.headspa-card .headspa-price{font-family:'Cormorant Garamond',serif;color:var(--luz);font-size:1.8rem}
+.headspa-card .btn{padding:.8em 1.1em;font-size:.8rem}
+.headspa-card.premium{margin-top:0;background:${C.ouro};border-color:${C.ouro}}
+.headspa-card.premium h3,.headspa-card.premium p,.headspa-card.premium .headspa-duration,.headspa-card.premium .headspa-price{color:var(--ink)}
+.headspa-card.premium .headspa-duration{color:var(--forest)}
+.premium-tag{position:absolute;top:-12px;right:18px;padding:3px 14px;border-radius:99px;background:#fff;color:var(--forest);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+
 /* serviços */
 .tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:99px;background:#ffffff90;box-shadow:inset 0 0 0 1px #3d3f3820;margin-bottom:44px}
 .tabs button{font:inherit;font-size:.9rem;border:0;background:none;padding:.8em 1.5em;border-radius:99px;cursor:pointer;color:var(--muted);transition:all .6s var(--ease)}.tabs .on{background:var(--forest);color:#fff}
@@ -475,11 +623,29 @@ blockquote{font-size:1.25rem;font-style:italic;padding-left:20px;border-left:2px
 .object ul{list-style:none;padding:0;display:grid;gap:6px;max-width:260px;margin:auto}.object li{display:flex;gap:8px;align-items:baseline;color:var(--muted)}.object li i{flex:1;border-bottom:1px dotted #3d3f3844}.object li b{color:var(--ink)}
 .products .center-t{margin-top:56px}
 
+/* avaliações */
+.reviews{background:var(--luz)}
+.review-rating{margin:18px auto 10px;color:var(--muted);font-size:.92rem}
+.review-rating span{color:#d39a2f;letter-spacing:.12em;margin-right:8px}
+.review-rating strong{color:var(--ink)}
+.review-carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;max-width:1320px;margin:auto}
+.review-window{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.review-window::-webkit-scrollbar{display:none}
+.review-slide{flex:0 0 min(32%,440px);overflow:hidden;scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:0 18px 40px #3d3f3812}
+.review-slide img{display:block;width:100%;height:auto;object-fit:contain}
+.review-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid #44594f35;border-radius:50%;background:#fff;color:var(--forest);font-size:1.8rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
+.review-arrow:hover{background:var(--forest);color:#fff}
+
 /* final */
 .final{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;overflow:hidden}
 .final>*{position:relative;z-index:1}.final h2{max-width:16ch;font-size:clamp(2.4rem,6.5vw,5rem)}
 .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;animation:float 16s ease-in-out infinite;z-index:0!important}.o1{width:34vw;height:34vw;background:${C.lavanda};top:-6%;left:-8%}.o2{width:30vw;height:30vw;background:${C.ouro};bottom:-10%;right:-6%;animation-delay:-6s;opacity:.5}
-.final footer{position:absolute;bottom:22px;font-size:.78rem;color:var(--muted)}
+.business-footer{width:min(100%,1000px);display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px;margin-top:10px;padding:28px;border-top:1px solid #44594f30;text-align:left;font-size:.83rem;color:var(--muted)}
+.business-footer>div{display:flex;flex-direction:column;gap:6px}
+.business-footer strong{color:var(--ink)}
+.business-footer a{color:var(--forest);text-decoration:none}
+.business-footer a:hover{text-decoration:underline}
+.business-footer span,.business-footer a{line-height:1.5}
 .fab{position:fixed;right:18px;bottom:18px;z-index:15;padding:.85em 1.4em;border-radius:99px;background:var(--forest);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;box-shadow:0 10px 30px #0003;transition:transform .5s var(--ease)}.fab:hover{transform:translateY(-4px)}
 
 /* mobile */
@@ -488,7 +654,15 @@ blockquote{font-size:1.25rem;font-style:italic;padding-left:20px;border-left:2px
  .hero{grid-template-columns:1fr;padding-top:110px}.hero-media{max-width:460px}
  .moment{grid-template-columns:1fr;min-height:auto;gap:44px}.moment.flip .moment-img{order:0}
  .shelf{grid-template-columns:1fr;gap:56px}.pill{font-size:.72rem;padding:.65em 1em}.logo{font-size:1.25rem}
+ .headspa{grid-template-columns:1fr;margin-inline:20px}.headspa-media{min-height:clamp(300px,70vw,520px)}.headspa-options{grid-template-columns:1fr}
+ .business-footer{grid-template-columns:1fr 1fr}
 }
-@media(max-width:560px){.needs-grid{grid-template-columns:1fr}.need{min-height:260px}.fab{display:none}.tabs{border-radius:26px}}
+@media(max-width:560px){
+ .needs-grid{grid-template-columns:1fr}.need{min-height:260px}.fab{display:none}.tabs{border-radius:26px}
+ .hero .row{align-items:flex-start;flex-direction:column}.hero .row .btn{width:100%;text-align:center}
+ .headspa{margin-inline:12px;border-radius:24px}.headspa-media{min-height:280px}.headspa-content{padding:28px 20px}
+ .review-carousel{gap:8px}.review-arrow{width:34px;height:34px;font-size:1.5rem}.review-slide{flex-basis:84%}
+ .business-footer{grid-template-columns:1fr;padding:24px 12px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv,.card{opacity:1;transform:none;filter:none}}
 `;
