@@ -14,8 +14,14 @@ import headSpaImage from "./imagens_site/headsap.jpg";
    2) Imagens: preencha o objeto IMAGES. Vazio = espaço reservado.
    ============================================================ */
 const WHATSAPP = "555194102121";
-const wa = (m = "Olá! Conheci o SpaSu Iluminar pelo site e gostaria de saber mais sobre os atendimentos.") =>
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+const wa = (m = "Olá! Conheci o SpaSu Iluminar pelo site e gostaria de saber mais sobre os atendimentos.") => {
+  const url = new URL(`https://wa.me/${WHATSAPP}`);
+  url.searchParams.set("text", m);
+  url.searchParams.set("utm_source", "LP01");
+  url.searchParams.set("utm_medium", "whatsapp");
+  url.searchParams.set("utm_campaign", "LP01");
+  return url.toString();
+};
 
 const IMAGES = {
   hero: heroImage, // foto principal do espaço
